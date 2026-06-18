@@ -1,0 +1,81 @@
+########################################
+# Python
+########################################
+
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Virtual environments
+venv/
+.venv/
+backend/venv/
+
+########################################
+# Node
+########################################
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+########################################
+# Environment variables & secrets
+########################################
+
+.env
+.env.*
+backend/.env
+frontend/.env
+*.local
+
+########################################
+# Runtime data (uploads, logs)
+########################################
+
+uploads/
+logs/
+
+# keep folders but ignore contents
+!uploads/.gitkeep
+!logs/.gitkeep
+
+########################################
+# Playwright / test artifacts
+########################################
+
+backend/test-results/
+playwright-report/
+test-results/
+playwright/.cache/
+
+########################################
+# OS files
+########################################
+
+.DS_Store
+Thumbs.db
+
+########################################
+# IDE / Editors
+########################################
+
+.idea/
+.vscode/
+*.swp
+*.swo
+
+########################################
+# Misc
+########################################
+
+*.log

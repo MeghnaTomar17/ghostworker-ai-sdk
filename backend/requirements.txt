@@ -1,0 +1,24 @@
+# Backend — FastAPI core (Phase 1+)
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+sqlalchemy>=2.0.36
+alembic>=1.14.0
+psycopg2-binary>=2.9.10
+python-multipart>=0.0.18
+websockets>=14.0
+pydantic>=2.10.0
+pydantic-settings>=2.6.0
+python-dotenv>=1.0.1
+httpx>=0.28.0
+
+# AI, OCR, automation (Phases 4–7+)
+crewai>=0.86.0
+# Pin 2.x on Windows — PaddleOCR 3.x + Paddle 3.x hits oneDNN errors on CPU
+paddleocr>=2.7.3,<3.0.0
+paddlepaddle>=2.6.2,<3.0.0
+pillow>=11.0.0
+pymupdf>=1.24.0
+numpy>=1.26.0,<2.0.0
+setuptools>=70.0.0
+google-generativeai>=0.8.0
+playwright>=1.49.0

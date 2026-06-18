@@ -1,0 +1,615 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Admission Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #07080c;
+            color: #e4e4e7;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            margin-bottom: 2rem;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #f4f4f5;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            color: #71717a;
+            font-size: 1rem;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #22d3ee;
+            color: #09090b;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-container {
+            background: rgba(3, 7, 18, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-size: 0.875rem;
+            color: #a1a1aa;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group input {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            color: #f4f4f5;
+            font-size: 0.875rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        
+        .form-group input:focus {
+            border-color: rgba(34, 211, 238, 0.5);
+        }
+        
+        .document-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .document-section {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .document-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            transition: border-color 0.2s;
+        }
+        
+        .document-card:hover {
+            border-color: rgba(34, 211, 238, 0.4);
+        }
+        
+        .document-card h3 {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #e4e4e7;
+            margin-bottom: 0.25rem;
+        }
+        
+        .document-card p {
+            font-size: 0.75rem;
+            color: #71717a;
+            margin-bottom: 0.75rem;
+        }
+        
+        .document-card input[type="file"] {
+            width: 100%;
+            font-size: 0.75rem;
+            color: #71717a;
+            margin-top: 0.5rem;
+        }
+        
+        .document-card input[type="file"]::file-selector-button {
+            background: #22d3ee;
+            color: #09090b;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.375rem;
+            border: none;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 0.75rem;
+        }
+        
+        .password-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.375rem;
+            padding: 0.5rem 0.75rem;
+            color: #f4f4f5;
+            font-size: 0.75rem;
+            outline: none;
+            transition: border-color 0.2s;
+            margin-top: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .password-input:focus {
+            border-color: rgba(34, 211, 238, 0.5);
+        }
+        
+        .password-input::placeholder {
+            color: #71717a;
+        }
+        
+        .submit-btn {
+            background: #22d3ee;
+            color: #09090b;
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.5rem;
+            border: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .submit-btn:hover {
+            background: #67e8f9;
+        }
+        
+        .status-panel {
+            background: rgba(3, 7, 18, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .status-panel h2 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .status-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+        }
+        
+        .status-item p {
+            font-size: 0.75rem;
+            color: #71717a;
+            margin-bottom: 0.25rem;
+        }
+        
+        .status-item .value {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .status-message {
+            font-size: 0.875rem;
+            color: #a1a1aa;
+            line-height: 1.5;
+        }
+        
+        .event-log {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            font-family: monospace;
+            font-size: 0.875rem;
+        }
+        
+        .event-log h2 {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #f4f4f5;
+            margin-bottom: 1rem;
+        }
+        
+        .event-item {
+            background: rgba(3, 7, 18, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .event-item .time {
+            font-size: 0.75rem;
+            color: #52525b;
+        }
+        
+        .event-item .message {
+            color: #d4d4d8;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="badge">Client website</span>
+            <h1>University Admission Portal</h1>
+            <p>Student verification flow with GhostWorker running invisibly inside the form.</p>
+        </div>
+        
+        <div class="form-container">
+            <form id="university-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Student name</label>
+                        <input type="text" id="name" name="name" data-ghostworker-field="name" placeholder="Enter student name">
+                    </div>
+                    <div class="form-group">
+                        <label for="dob">Date of birth</label>
+                        <input type="date" id="dob" name="dob" data-ghostworker-field="dob">
+                    </div>
+                    <div class="form-group">
+                        <label for="board_name">Education board</label>
+                        <input type="text" id="board_name" name="board_name" data-ghostworker-field="board_name" placeholder="CBSE, ICSE, etc.">
+                    </div>
+                    <div class="form-group">
+                        <label for="passing_year">Passing year</label>
+                        <input type="number" id="passing_year" name="passing_year" data-ghostworker-field="passing_year" placeholder="2023">
+                    </div>
+                    <div class="form-group">
+                        <label for="marks_summary">Total marks</label>
+                        <input type="text" id="marks_summary" name="marks_summary" data-ghostworker-field="marks_summary" placeholder="450/500">
+                    </div>
+                    <div class="form-group">
+                        <label for="school_name">School name</label>
+                        <input type="text" id="school_name" name="school_name" data-ghostworker-field="school_name" placeholder="Enter school name">
+                    </div>
+                </div>
+                
+                <div class="document-section">
+                    <div class="document-card">
+                        <h3>Aadhaar</h3>
+                        <p>Upload PDF, PNG, or JPEG</p>
+                        <input type="password" name="aadhaar_password" placeholder="PDF password if protected" class="password-input">
+                        <input type="file" name="aadhaar" accept="application/pdf,image/png,image/jpeg">
+                    </div>
+                    <div class="document-card">
+                        <h3>PAN</h3>
+                        <p>Upload PDF, PNG, or JPEG</p>
+                        <input type="password" name="pan_password" placeholder="PDF password if protected" class="password-input">
+                        <input type="file" name="pan" accept="application/pdf,image/png,image/jpeg">
+                    </div>
+                    <div class="document-card">
+                        <h3>10th certificate</h3>
+                        <p>Upload PDF, PNG, or JPEG</p>
+                        <input type="password" name="matric_certificate_password" placeholder="PDF password if protected" class="password-input">
+                        <input type="file" name="matric_certificate" accept="application/pdf,image/png,image/jpeg">
+                    </div>
+                </div>
+                
+                <button type="button" class="submit-btn">Submit admission profile</button>
+            </form>
+        </div>
+        
+        <div class="status-panel">
+            <h2>Invisible worker state</h2>
+            <div class="status-grid">
+                <div class="status-item">
+                    <p>Completion</p>
+                    <div class="value" id="completion">0%</div>
+                </div>
+                <div class="status-item">
+                    <p>Decision</p>
+                    <div class="value" id="decision">wait</div>
+                </div>
+            </div>
+            <p class="status-message" id="status-message">The SDK is observing this page silently.</p>
+        </div>
+        
+        <div class="event-log">
+            <h2>Local event stream</h2>
+            <div id="event-stream">
+                <p style="color: #71717a;">Waiting for SDK initialization...</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="ghostworker-sdk.js"></script>
+    <script>
+        // SDK Configuration and Initialization
+        const API_BASE = 'http://localhost:8000/api/v1';
+        let sessionId = null;
+        let workflowId = null;
+        
+        // Initialize SDK
+        async function initializeSDK() {
+            try {
+                const session = await GhostWorker.init({
+                    apiKey: 'demo_client_key',
+                    companyId: 'demo_university',
+                    workflowType: 'university_admission',
+                    backendURL: API_BASE
+                });
+                
+                sessionId = session.session_id;
+                updateStatus('SDK initialized invisibly', session.decision);
+                console.log('SDK Session:', session);
+            } catch (error) {
+                console.error('SDK initialization failed:', error);
+                addEvent('SDK initialization failed');
+            }
+        }
+        
+        // Update status panel
+        function updateStatus(message, decision = null) {
+            const statusMessage = document.getElementById('status-message');
+            const decisionEl = document.getElementById('decision');
+            
+            statusMessage.textContent = message || 'The SDK is observing this page silently.';
+            
+            if (decision) {
+                decisionEl.textContent = decision.action || 'wait';
+                decisionEl.style.color = decision.action === 'autofill' ? '#22d3ee' : '#e4e4e7';
+            }
+        }
+        
+        // Add event to log
+        function addEvent(message) {
+            const eventStream = document.getElementById('event-stream');
+            const time = new Date().toLocaleTimeString();
+            
+            const eventItem = document.createElement('div');
+            eventItem.className = 'event-item';
+            eventItem.innerHTML = `
+                <span class="time">${time}</span>
+                <p class="message">${message}</p>
+            `;
+            
+            // Keep only last 8 events
+            while (eventStream.children.length >= 8) {
+                eventStream.removeChild(eventStream.firstChild);
+            }
+            
+            eventStream.appendChild(eventItem);
+        }
+        
+        // Calculate form completion
+        function calculateCompletion() {
+            const form = document.getElementById('university-form');
+            const fields = form.querySelectorAll('input[type="text"], input[type="number"], input[type="date"]');
+            const filled = Array.from(fields).filter(f => f.value.trim()).length;
+            return Math.round((filled / fields.length) * 100);
+        }
+        
+        // Update completion percentage
+        function updateCompletion() {
+            const completion = calculateCompletion();
+            document.getElementById('completion').textContent = completion + '%';
+            
+            // Send field change event
+            if (sessionId) {
+                sendEvent('field_changed', { form_completion: completion });
+            }
+        }
+        
+        // Send event to backend
+        async function sendEvent(eventType, metadata = {}) {
+            if (!sessionId) return;
+            
+            try {
+                const response = await fetch(`${API_BASE}/sdk/events`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        session_id: sessionId,
+                        event_type: eventType,
+                        metadata: metadata
+                    })
+                });
+                
+                const result = await response.json();
+                if (result.decision) {
+                    updateStatus(result.decision.reason, result.decision);
+                }
+            } catch (error) {
+                console.error('Failed to send event:', error);
+            }
+        }
+        
+        // Handle file uploads
+        async function handleFileUpload(docType, file) {
+            if (!file || !sessionId) return;
+            
+            addEvent(`${docType} uploaded by user`);
+            
+            try {
+                // Upload document to backend
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('doc_type', docType);
+                if (workflowId) {
+                    formData.append('workflow_id', workflowId);
+                }
+                
+                // Get password if provided
+                const passwordInput = document.querySelector(`input[name="${docType}_password"]`);
+                if (passwordInput && passwordInput.value) {
+                    formData.append('pdf_password', passwordInput.value);
+                }
+                
+                const uploadResponse = await fetch(`${API_BASE}/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const uploadResult = await uploadResponse.json();
+                workflowId = uploadResult.workflow_id;
+                
+                addEvent(`Document uploaded, workflow: ${workflowId}`);
+                
+                // Send document_uploaded event
+                await sendEvent('document_uploaded', {
+                    uploaded_docs: [docType],
+                    workflow_id: workflowId,
+                    form_completion: calculateCompletion()
+                });
+                
+                // Trigger OCR extraction
+                addEvent('Starting OCR extraction...');
+                const extractResponse = await fetch(`${API_BASE}/extract/${workflowId}`, {
+                    method: 'POST'
+                });
+                
+                const extractResult = await extractResponse.json();
+                addEvent(`OCR completed: ${extractResult.documents_succeeded}/${extractResult.documents_processed} documents`);
+                
+                // Send ocr_completed event
+                await sendEvent('ocr_completed', {
+                    uploaded_docs: [docType],
+                    extracted_fields: extractResult.results?.[0]?.fields || {},
+                    form_completion: Math.max(calculateCompletion(), 58)
+                });
+                
+                // Trigger validation
+                addEvent('Starting validation...');
+                const validateResponse = await fetch(`${API_BASE}/validate/${workflowId}`, {
+                    method: 'POST'
+                });
+                
+                const validateResult = await validateResponse.json();
+                addEvent(`Validation completed with ${validateResult.confidence}% confidence`);
+                
+                // Send validation_completed event
+                await sendEvent('validation_completed', {
+                    validated: validateResult.errors.length === 0,
+                    confidence: validateResult.confidence,
+                    extracted_fields: extractResult.results?.[0]?.fields || {},
+                    form_completion: 88
+                });
+                
+                // Always autofill form with merged fields from all documents
+                if (extractResult.results) {
+                    const allFields = {};
+                    extractResult.results.forEach(result => {
+                        if (result.fields) {
+                            Object.assign(allFields, result.fields);
+                        }
+                    });
+                    autofillForm(allFields);
+                }
+                
+            } catch (error) {
+                console.error('Document processing failed:', error);
+                addEvent('Document processing failed: ' + error.message);
+                await sendEvent('friction_detected', {
+                    error_count: 1,
+                    stuck_duration: 45,
+                    form_completion: calculateCompletion()
+                });
+            }
+        }
+        
+        // Autofill form with extracted data
+        function autofillForm(fields) {
+            const fieldMapping = {
+                name: 'name',
+                dob: 'dob',
+                board_name: 'board_name',
+                passing_year: 'passing_year',
+                marks_summary: 'marks_summary',
+                total_marks: 'marks_summary',
+                marks_obtained: 'marks_summary',
+                percentage: 'marks_summary',
+                school_name: 'school_name'
+            };
+            
+            // Format marks_summary if available
+            if (fields.marks_obtained && fields.total_marks) {
+                fields.marks_summary = `${fields.marks_obtained}/${fields.total_marks}`;
+            } else if (fields.percentage) {
+                fields.marks_summary = fields.percentage;
+            }
+            
+            Object.entries(fieldMapping).forEach(([sdkField, formField]) => {
+                if (fields[sdkField]) {
+                    const input = document.querySelector(`[name="${formField}"]`);
+                    if (input) {
+                        input.value = fields[sdkField];
+                        input.dispatchEvent(new Event('input', { bubbles: true }));
+                        input.dispatchEvent(new Event('change', { bubbles: true }));
+                        addEvent(`Autofilled ${formField}: ${fields[sdkField]}`);
+                    }
+                }
+            });
+            
+            updateCompletion();
+            addEvent('Form autofill completed');
+        }
+        
+        // Event listeners
+        document.getElementById('university-form').addEventListener('input', updateCompletion);
+        
+        document.querySelectorAll('input[type="file"]').forEach(fileInput => {
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                const docType = e.target.name;
+                if (file) {
+                    handleFileUpload(docType, file);
+                }
+            });
+        });
+        
+        // Initialize SDK on page load
+        window.addEventListener('DOMContentLoaded', initializeSDK);
+    </script>
+</body>
+</html>
