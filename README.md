@@ -266,23 +266,23 @@ Traditional tools solve isolated problems:
 
 GhostWorker combines:
 
-✅ Behavioral Monitoring
+- Behavioral Monitoring
 
-✅ Document Intelligence
+- Document Intelligence
 
-✅ Validation
+- Validation
 
-✅ Decision Making
+- Decision Making
 
-✅ Autonomous Assistance
+- Autonomous Assistance
 
-✅ Observability
+- Observability
 
 Into a single embeddable SDK.
 
 ---
 
-# 🤖 Agentic AI Architecture
+# Agentic AI Architecture
 
 GhostWorker follows an Agentic AI loop:
 
@@ -306,7 +306,7 @@ Unlike traditional automation systems, GhostWorker continuously perceives user i
 
 ---
 
-# 🛠 Tech Stack
+# Tech Stack
 
 ### Frontend
 - Next.js
@@ -336,7 +336,7 @@ Unlike traditional automation systems, GhostWorker continuously perceives user i
 
 ---
 
-# 📈 Future Roadmap
+# Future Roadmap
 
 - Multi-document reasoning
 - LLM-powered planning
@@ -348,7 +348,7 @@ Unlike traditional automation systems, GhostWorker continuously perceives user i
 
 ---
 
-# 💡 Vision
+# Vision
 
 GhostWorker is building the infrastructure layer for intelligent onboarding.
 
@@ -362,7 +362,7 @@ We envision a future where organizations integrate GhostWorker to instantly gain
 
 ---
 
-## 🏆 Hackathon Project
+## Hackathon Project
 
 Built as an Agentic AI workflow platform demonstrating how autonomous software agents can be embedded directly into existing web applications through a lightweight SDK.
 
